@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pensdeo Lead — Pensdeo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FEFEFE;--s1:#FFFFFF;--s2:#F1F5F9;--s3:#E8EEF6;
+  --border:#DDE3ED;--border2:#C4CEDF;
+  --text:#0F172A;--dim:#64748B;--dim2:#94A3B8;
+
+  --acc:#2563EB;--acc2:#1D4ED8;--acc-bg:rgba(37,99,235,.07);
+  --green:#16A34A;--gbg:rgba(22,163,74,.07);--gbd:rgba(22,163,74,.22);
+  --red:#DC2626;--rbg:rgba(220,38,38,.06);--rbd:rgba(220,38,38,.22);
+  --yellow:#B45309;--ybg:rgba(180,83,9,.06);--ybd:rgba(180,83,9,.2);
+  --blue:#1D4ED8;--bbg:rgba(29,78,216,.06);--bbd:rgba(29,78,216,.2);
+  --orange:#C2410C;--obg:rgba(194,65,12,.06);--obd:rgba(194,65,12,.2);
+  --shadow:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 4px 12px rgba(15,23,42,.1),0 2px 4px rgba(15,23,42,.06);
+}
+html,body{height:100%;font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--s2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:var(--s1);border-bottom:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:center;padding:0 24px;height:56px;gap:2px;}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--acc);margin-right:24px;white-space:nowrap;letter-spacing:-.3px;}
+.nav-tab{padding:0 14px;height:56px;display:flex;align-items:center;font-size:13px;font-weight:700;color:#1E293B;cursor:pointer;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;user-select:none;border-radius:0;}
+.nav-tab:hover{color:#FEFEFE;background:var(--acc);}
+.nav-tab.active{color:var(--acc);border-bottom-color:var(--acc);background:var(--acc-bg);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.nav-count{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);}
+
+/* ── BUTTONS ── */
+.btn{padding:7px 16px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'IBM Plex Sans',sans-serif;display:inline-flex;align-items:center;gap:5px;transition:all .15s;text-decoration:none;}
+.btn-primary{background:var(--acc);color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.3);}
+.btn-primary:hover{background:var(--acc2);box-shadow:0 2px 6px rgba(37,99,235,.35);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--dim);}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text);background:var(--s2);}
+.btn-danger{background:var(--rbg);border:1px solid var(--rbd);color:var(--red);}
+.btn-danger:hover{background:rgba(220,38,38,.12);}
+.btn-sm{padding:4px 10px;font-size:12px;}
+
+/* ── PAGES ── */
+.page{display:none;padding:24px 28px;max-width:1440px;margin:0 auto;}
+.page.active{display:block;}
+
+/* ── DASHBOARD ── */
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.page-title{font-weight:800;font-size:22px;margin-bottom:3px;color:var(--text);}
+.page-sub{color:var(--dim);font-size:13px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:24px;}
+.stat-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px 20px;box-shadow:var(--shadow);transition:box-shadow .15s;}
+.stat-card:hover{box-shadow:var(--shadow-md);}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#0F172A;margin-bottom:8px;font-weight:800;}
+.stat-value{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#0F172A;margin-bottom:12px;font-family:'Syne',sans-serif;font-weight:800;}
+.pipeline{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;}
+.pipeline::-webkit-scrollbar{height:4px;}
+.pipe-col{flex:0 0 auto;min-width:130px;background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);}
+.pipe-label{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#0F172A;margin-bottom:6px;font-weight:800;}
+.pipe-count{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+.followup-list{display:flex;flex-direction:column;gap:8px;}
+.followup-card{background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow);}
+.followup-name{font-weight:600;font-size:14px;color:var(--text);}
+.followup-company{color:var(--dim);font-size:13px;}
+
+/* ── TABLE ── */
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.search-input{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:8px 13px;color:var(--text);font-size:13px;font-family:'IBM Plex Sans',sans-serif;flex:1;min-width:200px;outline:none;transition:all .15s;box-shadow:var(--shadow);}
+.search-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.filter-sel{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:8px 13px;color:var(--text);font-size:13px;font-family:'IBM Plex Sans',sans-serif;outline:none;cursor:pointer;transition:all .15s;box-shadow:var(--shadow);}
+.filter-sel:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#0F172A;font-weight:700;}
+.legend-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+.table-wrap{overflow-x:auto;background:var(--s1);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px;}
+thead tr{background:var(--s2);}
+th{padding:10px 14px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#0F172A;border-bottom:1px solid var(--border);font-weight:800;white-space:nowrap;position:sticky;top:0;background:var(--s2);}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;white-space:nowrap;color:var(--text);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr.row-won td{background:#F0FDF4;}
+tbody tr.row-lost td{background:#FEF2F2;}
+tbody tr.row-followup td{background:#FFFBEB;}
+tbody tr.row-proposal td{background:#EFF6FF;}
+tbody tr.row-hot td{background:#FFF7ED;}
+tbody tr:hover td{background:var(--acc-bg) !important;cursor:pointer;}
+.empty-state{text-align:center;padding:56px 24px;}
+.empty-state h3{font-family:'Syne',sans-serif;font-size:16px;margin-bottom:8px;color:var(--text);}
+.empty-state p{color:var(--dim);font-size:13px;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+.bg{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0;}
+.br{background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA;}
+.by{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;}
+.bb{background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE;}
+.bo{background:#FFEDD5;color:#9A3412;border:1px solid #FED7AA;}
+.bgr{background:var(--s2);color:var(--dim);border:1px solid var(--border);}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--border);border-radius:14px;width:100%;max-width:760px;margin:auto;animation:slideUp .2s ease;box-shadow:var(--shadow-md);}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--s2);border-radius:14px 14px 0 0;}
+.modal-title{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text);}
+.modal-close{background:none;border:1px solid var(--border);color:var(--dim);font-size:20px;cursor:pointer;line-height:1;padding:3px 8px;border-radius:6px;transition:all .15s;}
+.modal-close:hover{color:var(--red);border-color:var(--rbd);background:var(--rbg);}
+
+/* ── SECTION TABS ── */
+.stabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);padding:0 24px;background:var(--s1);}
+.stabs::-webkit-scrollbar{height:0;}
+.stab{padding:12px 13px;font-size:10px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;color:#1E293B;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .18s;user-select:none;border-radius:6px 6px 0 0;}
+.stab:hover{color:#FEFEFE;background:var(--acc);}
+.stab.active{color:var(--acc);border-bottom-color:var(--acc);background:var(--acc-bg);}
+
+/* ── FORM ── */
+.form-body{padding:22px 24px;max-height:56vh;overflow-y:auto;background:var(--bg);}
+.form-section{display:none;}
+.form-section.active{display:block;}
+.fsec-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#0F172A;margin-bottom:16px;font-family:'Syne',sans-serif;font-weight:800;border-left:3px solid var(--acc);padding-left:10px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.ffull{grid-column:1/-1;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.flabel{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#0F172A;font-weight:800;}
+.fcontrol{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:8px 12px;color:var(--text);font-size:13px;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:all .15s;width:100%;box-shadow:var(--shadow);}
+.fcontrol:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+textarea.fcontrol{resize:vertical;min-height:72px;font-family:'IBM Plex Sans',sans-serif;}
+select.fcontrol{cursor:pointer;}
+.fcheck{display:flex;align-items:center;gap:8px;padding-top:6px;}
+.fcheck input[type=checkbox]{width:15px;height:15px;accent-color:var(--acc);cursor:pointer;}
+.fcheck span{font-size:13px;color:var(--dim);}
+.modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:var(--s2);border-radius:0 0 14px 14px;}
+
+/* ── CLIENT CARDS ── */
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.client-card{background:var(--s1);border:1px solid var(--gbd);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:all .15s;box-shadow:var(--shadow);}
+.client-card:hover{box-shadow:var(--shadow-md);border-color:var(--green);transform:translateY(-1px);}
+.client-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--acc));}
+.cc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:10px;}
+.cc-avatar{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--green));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(37,99,235,.3);}
+.cc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:2px;color:var(--text);}
+.cc-title{color:var(--dim);font-size:12px;}
+.cc-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.cc-field{display:flex;flex-direction:column;gap:2px;}
+.cc-flabel{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#0F172A;font-weight:800;}
+.cc-fval{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.cc-revenue{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--green);}
+.cc-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.cc-note{margin-top:10px;font-size:12px;color:var(--dim);font-style:italic;border-top:1px solid var(--border);padding-top:10px;line-height:1.5;}
+
+/* ── INPUT WITH LINK BUTTON ── */
+.input-link-wrap{display:flex;gap:6px;align-items:center;}
+.input-link-wrap .fcontrol{flex:1;min-width:0;}
+.link-btn{flex-shrink:0;width:36px;height:36px;border-radius:7px;border:1px solid var(--border);background:var(--s2);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;text-decoration:none;font-weight:600;}
+.link-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-bg);}
+.link-btn.disabled{opacity:.35;pointer-events:none;cursor:default;}
+
+/* ── TRUST SCORE COLOR ── */
+.trust-high{color:var(--green);}
+.trust-mid{color:var(--yellow);}
+.trust-low{color:var(--red);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .nav-brand{font-size:14px;margin-right:10px;}
+  .page{padding:14px;}
+  .fgrid,.fgrid3{grid-template-columns:1fr;}
+  .ffull{grid-column:1;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  .modal-footer{justify-content:stretch;}
+  .modal-footer .btn{flex:1;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-brand">⚡ Pensdeo Lead</div>
+  <div class="nav-tab active" onclick="showPage('dashboard',this)">Dashboard</div>
+  <div class="nav-tab" onclick="showPage('leads',this)">All Leads</div>
+  <div class="nav-right">
+    <span class="nav-badge by" id="nav-fu" style="display:none"></span>
+    <span class="nav-badge bo" id="nav-hot" style="display:none"></span>
+    <span class="nav-badge bg" id="nav-won" style="display:none"></span>
+    <span class="nav-count" id="nav-count">0 leads</span>
+    <button class="btn btn-primary btn-sm" onclick="openModal()">+ New Lead</button>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD PAGE ── -->
+<div class="page active" id="page-dashboard">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Daily Dashboard</h2>
+      <p class="page-sub" id="dash-date"></p>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="showPage('leads',document.querySelectorAll('.nav-tab')[1])">View All Leads →</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Total Leads</div><div class="stat-value" id="s-total" style="color:var(--text)">0</div></div>
+    <div class="stat-card"><div class="stat-label">🔥 Hot Leads</div><div class="stat-value" id="s-hot" style="color:var(--orange)">0</div></div>
+    <div class="stat-card"><div class="stat-label">⚡ Follow-up Today</div><div class="stat-value" id="s-fu" style="color:var(--yellow)">0</div></div>
+    <div class="stat-card"><div class="stat-label">📄 Proposal Sent</div><div class="stat-value" id="s-prop" style="color:var(--blue)">0</div></div>
+    <div class="stat-card"><div class="stat-label">✅ Won Deals</div><div class="stat-value" id="s-won" style="color:var(--green)">0</div></div>
+    <div class="stat-card"><div class="stat-label">❌ Lost Deals</div><div class="stat-value" id="s-lost" style="color:var(--red)">0</div></div>
+    <div class="stat-card"><div class="stat-label">💰 Revenue Pipeline</div><div class="stat-value" id="s-pipe" style="color:var(--acc)">$0</div></div>
+    <div class="stat-card"><div class="stat-label">🏆 Revenue Received</div><div class="stat-value" id="s-rev" style="color:var(--green)">$0</div></div>
+  </div>
+
+  <div class="section-label">Pipeline Overview</div>
+  <div class="pipeline" id="pipeline-bar"></div>
+
+  <div id="fu-section" style="display:none">
+    <div class="section-label" style="color:var(--yellow)">⚡ Follow-ups Due Today</div>
+    <div class="followup-list" id="fu-list"></div>
+  </div>
+
+  <!-- ALL CLIENTS SECTION -->
+  <div id="clients-section" style="margin-top:28px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <div class="section-label" style="color:var(--green);margin-bottom:0">🏆 All Clients</div>
+      <span class="mono" id="clients-count" style="font-size:11px;color:var(--dim)"></span>
+    </div>
+    <div id="clients-grid"></div>
+    <div id="clients-empty" style="display:none;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:36px;text-align:center;">
+      <p style="color:var(--dim);font-size:13px">No clients yet. Leads marked as <strong style="color:var(--green)">Won</strong> or with <strong style="color:var(--green)">Became Client ✓</strong> will appear here.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── LEADS PAGE ── -->
+<div class="page" id="page-leads">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">All Leads</h2>
+      <p class="page-sub" id="leads-sub">0 leads</p>
+    </div>
+    <button class="btn btn-primary" onclick="openModal()">+ Add Lead</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Won</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Lost</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div>Follow-up Today</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Proposal Sent</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Hot Lead</div>
+  </div>
+
+  <div class="toolbar">
+    <input class="search-input" id="search" placeholder="Search name, company, email, ID…" oninput="renderTable()"/>
+    <select class="filter-sel" id="f-status" onchange="renderTable()">
+      <option value="">All Statuses</option>
+      <option>New</option><option>Contacted</option><option>Replied</option>
+      <option>Interested</option><option>Meeting Booked</option><option>Proposal Sent</option>
+      <option>Negotiation</option><option>Won</option><option>Lost</option>
+    </select>
+    <select class="filter-sel" id="f-urgency" onchange="renderTable()">
+      <option value="">All Urgency</option>
+      <option>Hot</option><option>Warm</option><option>Cold</option>
+    </select>
+    <select class="filter-sel" id="f-source" onchange="renderTable()">
+      <option value="">All Sources</option>
+      <option>LinkedIn</option><option>Facebook</option><option>Instagram</option>
+      <option>Referral</option><option>Website</option><option>Cold Email</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Last Contact</th><th>Country</th>
+          <th>Service</th><th>Source</th><th>Status</th><th>Urgency</th>
+          <th>Next Follow-up</th><th>Email</th><th>Email Time</th><th>Email Seen</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="leads-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <h3>No leads found</h3>
+      <p>Adjust your filters or add a new lead to get started.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modal-overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">New Lead</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+
+    <!-- Section Tabs -->
+    <div class="stabs" id="stabs">
+      <div class="stab active" onclick="switchTab(0,this)">Basic Info</div>
+      <div class="stab" onclick="switchTab(1,this)">Contact</div>
+      <div class="stab" onclick="switchTab(2,this)">Active</div>
+      <div class="stab" onclick="switchTab(3,this)">Opportunity</div>
+      <div class="stab" onclick="switchTab(4,this)">Communication</div>
+      <div class="stab" onclick="switchTab(5,this)">Follow-Up</div>
+      <div class="stab" onclick="switchTab(6,this)">Relationship</div>
+      <div class="stab" onclick="switchTab(7,this)">Proposal</div>
+      <div class="stab" onclick="switchTab(8,this)">Notes</div>
+      <div class="stab" onclick="switchTab(9,this)">Result</div>
+    </div>
+
+    <div class="form-body">
+
+      <!-- S0: Basic Info -->
+      <div class="form-section active" id="fs-0">
+        <p class="fsec-title">Basic Lead Information</p>
+        <div class="fgrid">
+          <div class="fg"><label class="flabel">Lead ID</label><input class="fcontrol mono" id="f-id"/></div>
+          <div class="fg"><label class="flabel">Full Name</label><input class="fcontrol" id="f-fullName"/></div>
+          <div class="fg"><label class="flabel">Company Name</label><input class="fcontrol" id="f-companyName"/></div>
+          <div class="fg"><label class="flabel">Job Title</label><input class="fcontrol" id="f-jobTitle"/></div>
+          <div class="fg"><label class="flabel">Country</label><input class="fcontrol" id="f-country"/></div>
+          <div class="fg"><label class="flabel">Industry / Niche</label><input class="fcontrol" id="f-industry"/></div>
+          <div class="fg ffull">
+            <label class="flabel">Website URL</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-website" type="url" placeholder="https://" oninput="syncLinkBtn('f-website','btn-website')"/>
+              <a id="btn-website" class="link-btn disabled" href="#" target="_blank" title="Open Website" onclick="return openLink('f-website')">🌐</a>
+            </div>
+          </div>
+          <div class="fg ffull"><label class="flabel">📝 Note — Basic Info</label><textarea class="fcontrol" id="f-noteBasic" placeholder="Any notes about this lead's background, company details, or first impressions…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S1: Contact -->
+      <div class="form-section" id="fs-1">
+        <p class="fsec-title">Contact Information</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flabel">Email</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-email" type="email" oninput="syncLinkBtn('f-email','btn-email')"/>
+              <a id="btn-email" class="link-btn disabled" href="#" target="_blank" title="Send Email" onclick="return openLink('f-email','mailto:')">✉️</a>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flabel">Phone / WhatsApp</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-phone" type="tel" oninput="syncLinkBtn('f-phone','btn-phone')"/>
+              <a id="btn-phone" class="link-btn disabled" href="#" target="_blank" title="Open WhatsApp" onclick="return openLink('f-phone','https://wa.me/')">💬</a>
+            </div>
+          </div>
+          <div class="fg ffull">
+            <label class="flabel">LinkedIn URL</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-linkedin" type="url" placeholder="https://linkedin.com/in/" oninput="syncLinkBtn('f-linkedin','btn-linkedin')"/>
+              <a id="btn-linkedin" class="link-btn disabled" href="#" target="_blank" title="Open LinkedIn" onclick="return openLink('f-linkedin')">in</a>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flabel">Facebook URL</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-facebook" type="url" placeholder="https://" oninput="syncLinkBtn('f-facebook','btn-facebook')"/>
+              <a id="btn-facebook" class="link-btn disabled" href="#" target="_blank" title="Open Facebook" onclick="return openLink('f-facebook')">f</a>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flabel">Instagram URL</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-instagram" type="url" placeholder="https://" oninput="syncLinkBtn('f-instagram','btn-instagram')"/>
+              <a id="btn-instagram" class="link-btn disabled" href="#" target="_blank" title="Open Instagram" onclick="return openLink('f-instagram')">📸</a>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flabel">Best Email Time</label>
+            <select class="fcontrol" id="f-emailTime">
+              <option value="">— Select —</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>Did Not Email</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flabel">Email Seen?</label>
+            <select class="fcontrol" id="f-emailSeen">
+              <option value="">— Select —</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="fg ffull"><label class="flabel">📝 Note — Contact</label><textarea class="fcontrol" id="f-noteContact" placeholder="Best time to reach, preferred channel, contact preferences…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S2: Active -->
+      <div class="form-section" id="fs-2">
+        <p class="fsec-title">Active Lead Source</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flabel">Lead Source</label>
+            <select class="fcontrol" id="f-leadSource">
+              <option>LinkedIn</option><option>Facebook</option><option>Instagram</option>
+              <option>Referral</option><option>Website</option><option>Cold Email</option>
+            </select>
+          </div>
+          <div class="fg ffull">
+            <label class="flabel">🔗 Keeping URL</label>
+            <div class="input-link-wrap">
+              <input class="fcontrol" id="f-keepingUrl" type="url" placeholder="https:// — paste any profile, post or page link to save here" oninput="syncLinkBtn('f-keepingUrl','btn-keepingUrl')"/>
+              <a id="btn-keepingUrl" class="link-btn disabled" href="#" target="_blank" title="Open URL" onclick="return openLink('f-keepingUrl')">↗</a>
+            </div>
+          </div>
+          <div class="fg ffull">
+            <label class="flabel">Active Platform</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;" id="platform-checkboxes">
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="LinkedIn" onchange="updatePlatforms()"/> LinkedIn
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="Facebook" onchange="updatePlatforms()"/> Facebook
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="Instagram" onchange="updatePlatforms()"/> Instagram
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="Email" onchange="updatePlatforms()"/> Email
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="Website" onchange="updatePlatforms()"/> Website
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;transition:all .15s;" class="plat-label">
+                <input type="checkbox" class="plat-cb" value="Other" onchange="updatePlatforms()"/> Other
+              </label>
+            </div>
+            <input type="hidden" id="f-activePlatforms"/>
+          </div>
+          <div class="fg ffull"><label class="flabel">📝 Note — Active Source</label><textarea class="fcontrol" id="f-noteSource" placeholder="How was this lead found? Any context about how they came in or who referred them…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S3: Opportunity -->
+      <div class="form-section" id="fs-3">
+        <p class="fsec-title">Opportunity Information</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flabel">Interested Service</label>
+            <select class="fcontrol" id="f-interestedService">
+              <option>Website</option><option>SEO</option><option>Ads</option><option>Branding</option><option>App</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flabel">Urgency Level</label>
+            <select class="fcontrol" id="f-urgencyLevel">
+              <option>Hot</option><option>Warm</option><option>Cold</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Budget Range</label><input class="fcontrol" id="f-budgetRange" placeholder="e.g. $5,000–$10,000"/></div>
+          <div class="fg"><label class="flabel">Potential Deal Value ($)</label><input class="fcontrol mono" id="f-potentialDealValue" type="number" min="0"/></div>
+          <div class="fg ffull"><label class="flabel">Main Problem</label><textarea class="fcontrol" id="f-mainProblem"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S4: Communication -->
+      <div class="form-section" id="fs-4">
+        <p class="fsec-title">Communication Tracker</p>
+        <div class="fgrid">
+          <div class="fg"><label class="flabel">First Contact Date</label><input class="fcontrol" id="f-firstContactDate" type="date"/></div>
+          <div class="fg"><label class="flabel">Last Contact Date</label><input class="fcontrol" id="f-lastContactDate" type="date"/></div>
+          <div class="fg">
+            <label class="flabel">Last Contact Method</label>
+            <select class="fcontrol" id="f-lastContactMethod">
+              <option>DM</option><option>Email</option><option>Call</option><option>Zoom</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Total Follow-up Count</label><input class="fcontrol mono" id="f-totalFollowupCount" type="number" min="0" value="0"/></div>
+          <div class="fg ffull"><label class="flabel">Last Conversation Note</label><textarea class="fcontrol" id="f-lastConversationNote"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S5: Follow-Up -->
+      <div class="form-section" id="fs-5">
+        <p class="fsec-title">Follow-Up System</p>
+        <div class="fgrid">
+          <div class="fg"><label class="flabel">Next Follow-up Date</label><input class="fcontrol" id="f-nextFollowupDate" type="date"/></div>
+          <div class="fg">
+            <label class="flabel">Follow-up Method</label>
+            <select class="fcontrol" id="f-followupMethod">
+              <option>DM</option><option>Email</option><option>Call</option><option>Zoom</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flabel">Follow-up Time</label>
+            <select class="fcontrol" id="f-followupTime">
+              <option value="">— Select —</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option>
+            </select>
+          </div>
+          <div class="fg ffull"><label class="flabel">Follow-Up Note</label><textarea class="fcontrol" id="f-followupNote" placeholder="Write what to say, what to ask, or what to remember for this follow-up…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S6: Relationship -->
+      <div class="form-section" id="fs-6">
+        <p class="fsec-title">Sales Relationship</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flabel">Lead Status</label>
+            <select class="fcontrol" id="f-leadStatus">
+              <option>New</option><option>Contacted</option><option>Replied</option>
+              <option>Interested</option><option>Meeting Booked</option><option>Proposal Sent</option>
+              <option>Negotiation</option><option>Won</option><option>Lost</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Closing Probability (%)</label><input class="fcontrol mono" id="f-closingProbability" type="number" min="0" max="100" value="0"/></div>
+          <div class="fg"><label class="flabel">Expected Closing Date</label><input class="fcontrol" id="f-expectedClosingDate" type="date"/></div>
+          <div class="fg ffull"><label class="flabel">📝 Note — Relationship</label><textarea class="fcontrol" id="f-noteRelationship" placeholder="Notes on the sales stage, objections raised, next steps, what's blocking the deal…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S7: Proposal -->
+      <div class="form-section" id="fs-7">
+        <p class="fsec-title">Proposal & Closing</p>
+        <div class="fgrid">
+          <div class="fg"><label class="flabel">Proposal Sent Date</label><input class="fcontrol" id="f-proposalSentDate" type="date"/></div>
+          <div class="fg"><label class="flabel">Price Offered ($)</label><input class="fcontrol mono" id="f-priceOffered" type="number" min="0"/></div>
+          <div class="fg"><label class="flabel">Final Deal Value ($)</label><input class="fcontrol mono" id="f-finalDealValue" type="number" min="0"/></div>
+          <div class="fg ffull"><label class="flabel">📝 Note — Proposal</label><textarea class="fcontrol" id="f-noteProposal" placeholder="Proposal details, client feedback, negotiation points, revision history…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S8: Notes -->
+      <div class="form-section" id="fs-8">
+        <p class="fsec-title">Relationship Notes</p>
+        <div class="fgrid">
+          <div class="fg"><label class="flabel">Trust Score (1–10)</label><input class="fcontrol mono" id="f-trustScore" type="number" min="1" max="10" value="5"/></div>
+          <div class="fg">
+            <label class="flabel">Decision Maker?</label>
+            <div class="fcheck"><input type="checkbox" id="f-decisionMaker"/><span>Yes, this person makes the decision</span></div>
+          </div>
+          <div class="fg ffull"><label class="flabel">Personal Note</label><textarea class="fcontrol" id="f-personalNote"></textarea></div>
+        </div>
+      </div>
+
+      <!-- S9: Result -->
+      <div class="form-section" id="fs-9">
+        <p class="fsec-title">Result</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flabel">Became Client?</label>
+            <div class="fcheck"><input type="checkbox" id="f-becameClient"/><span>Yes, they became a client</span></div>
+          </div>
+          <div class="fg">
+            <label class="flabel">Testimonial Received?</label>
+            <div class="fcheck"><input type="checkbox" id="f-testimonialReceived"/><span>Yes, testimonial received</span></div>
+          </div>
+          <div class="fg"><label class="flabel">Revenue Received ($)</label><input class="fcontrol mono" id="f-revenueReceived" type="number" min="0"/></div>
+        </div>
+      </div>
+
+    </div><!-- /form-body -->
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" id="btn-back" onclick="navTab(-1)" style="display:none">← Back</button>
+      <button class="btn btn-ghost btn-sm" id="btn-next" onclick="navTab(1)">Next →</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveLead()">💾 Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── LINK BUTTON HELPERS ───────────────────────────────────────────────────────
+function openLink(inputId, prefix){
+  const val = (document.getElementById(inputId).value||'').trim();
+  if(!val) return false;
+  let url = val;
+  if(prefix === 'mailto:'){
+    url = 'mailto:' + val;
+  } else if(prefix === 'https://wa.me/'){
+    const digits = val.replace(/[^0-9]/g,'');
+    url = 'https://wa.me/' + digits;
+  } else {
+    if(!url.match(/^https?:\/\//i)) url = 'https://' + url;
+  }
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  return false;
+}
+function syncLinkBtn(inputId, btnId){
+  const val = (document.getElementById(inputId).value||'').trim();
+  const btn = document.getElementById(btnId);
+  if(!btn) return;
+  if(val){ btn.classList.remove('disabled'); }
+  else { btn.classList.add('disabled'); }
+}
+function syncAllLinkBtns(){
+  const pairs = [
+    ['f-website','btn-website'],['f-email','btn-email'],['f-phone','btn-phone'],
+    ['f-linkedin','btn-linkedin'],['f-facebook','btn-facebook'],['f-instagram','btn-instagram'],
+    ['f-keepingUrl','btn-keepingUrl']
+  ];
+  pairs.forEach(([i,b])=>syncLinkBtn(i,b));
+}
+
+// ── PLATFORM CHECKBOXES ───────────────────────────────────────────────────────
+function updatePlatforms(){
+  const checked=[...document.querySelectorAll('.plat-cb:checked')].map(c=>c.value);
+  document.getElementById('f-activePlatforms').value=checked.join(',');
+  document.querySelectorAll('.plat-label').forEach(lbl=>{
+    const cb=lbl.querySelector('input');
+    if(cb.checked){
+      lbl.style.borderColor='var(--acc)';
+      lbl.style.color='var(--acc)';
+      lbl.style.background='rgba(245,158,11,.1)';
+    }else{
+      lbl.style.borderColor='var(--border)';
+      lbl.style.color='var(--dim)';
+      lbl.style.background='var(--s2)';
+    }
+  });
+}
+function loadPlatforms(val){
+  const selected=(val||'').split(',').map(s=>s.trim()).filter(Boolean);
+  document.querySelectorAll('.plat-cb').forEach(cb=>{
+    cb.checked=selected.includes(cb.value);
+  });
+  updatePlatforms();
+}
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const TODAY = new Date().toISOString().split('T')[0];
+let leads = [];
+let editingId = null;
+let activeTab = 0;
+
+const SAMPLE_LEADS = [
+  {id:'LD-00001',fullName:'Sarah Mitchell',companyName:'NovaTech Solutions',jobTitle:'Marketing Director',country:'USA',industry:'SaaS',website:'https://novatech.io',email:'sarah@novatech.io',phone:'+1 555 0182',linkedin:'https://linkedin.com/in/sarahmitchell',facebook:'',instagram:'',leadSource:'LinkedIn',addedDate:'2025-04-01',addedBy:'Maryam',interestedService:'Website',mainProblem:'Outdated website not converting traffic',budgetRange:'$5,000–$10,000',urgencyLevel:'Hot',potentialDealValue:'8500',firstContactDate:'2025-04-01',lastContactDate:'2025-04-18',lastContactMethod:'Zoom',lastConversationNote:'Very interested. Wants full redesign. Agreed to review proposal.',totalFollowupCount:'3',nextFollowupDate:TODAY,followupMethod:'Email',reminderStatus:'Pending',leadStatus:'Proposal Sent',closingProbability:'75',expectedClosingDate:'2025-05-10',proposalSentDate:'2025-04-18',priceOffered:'8000',finalDealValue:'',personalNote:'Prefers morning calls.',decisionMaker:true,trustScore:'8',becameClient:false,revenueReceived:'',testimonialReceived:false},
+  {id:'LD-00002',fullName:'James Okonkwo',companyName:'RetailPlus',jobTitle:'CEO',country:'Nigeria',industry:'E-commerce',website:'https://retailplus.ng',email:'james@retailplus.ng',phone:'+234 812 0043',linkedin:'',facebook:'https://fb.com/jamesokonkwo',instagram:'',leadSource:'Facebook',addedDate:'2025-04-05',addedBy:'Maryam',interestedService:'Ads',mainProblem:'Low ROAS on Facebook campaigns',budgetRange:'$2,000–$4,000',urgencyLevel:'Warm',potentialDealValue:'3200',firstContactDate:'2025-04-05',lastContactDate:'2025-04-15',lastContactMethod:'Call',lastConversationNote:'Asked for case studies. Will decide after review.',totalFollowupCount:'2',nextFollowupDate:'2025-04-25',followupMethod:'Call',reminderStatus:'Pending',leadStatus:'Interested',closingProbability:'50',expectedClosingDate:'2025-05-15',proposalSentDate:'',priceOffered:'',finalDealValue:'',personalNote:'Very analytical. Needs data-driven pitch.',decisionMaker:true,trustScore:'6',becameClient:false,revenueReceived:'',testimonialReceived:false},
+  {id:'LD-00003',fullName:'Priya Sharma',companyName:'HealthFirst Clinic',jobTitle:'Owner',country:'India',industry:'Healthcare',website:'https://healthfirst.in',email:'priya@healthfirst.in',phone:'+91 98765 00123',linkedin:'',facebook:'',instagram:'https://instagram.com/priyasharma',leadSource:'Instagram',addedDate:'2025-03-20',addedBy:'Maryam',interestedService:'SEO',mainProblem:'No organic traffic from Google',budgetRange:'$1,000–$2,000',urgencyLevel:'Cold',potentialDealValue:'1500',firstContactDate:'2025-03-20',lastContactDate:'2025-04-01',lastContactMethod:'DM',lastConversationNote:'Interested but budget is tight. Follow up end of April.',totalFollowupCount:'1',nextFollowupDate:'2025-04-28',followupMethod:'DM',reminderStatus:'Pending',leadStatus:'Contacted',closingProbability:'25',expectedClosingDate:'2025-06-01',proposalSentDate:'',priceOffered:'',finalDealValue:'',personalNote:'Has a referral from a friend.',decisionMaker:true,trustScore:'5',becameClient:false,revenueReceived:'',testimonialReceived:false},
+  {id:'LD-00004',fullName:'Marco Rivera',companyName:'BuildRight Co.',jobTitle:'COO',country:'Mexico',industry:'Construction',website:'https://buildright.mx',email:'marco@buildright.mx',phone:'+52 55 1234 5678',linkedin:'https://linkedin.com/in/marcorivera',facebook:'',instagram:'',leadSource:'Referral',addedDate:'2025-03-10',addedBy:'Maryam',interestedService:'Branding',mainProblem:'No consistent brand identity',budgetRange:'$8,000–$15,000',urgencyLevel:'Hot',potentialDealValue:'12000',firstContactDate:'2025-03-10',lastContactDate:'2025-04-10',lastContactMethod:'Zoom',lastConversationNote:'Signed NDA. Reviewing final contract.',totalFollowupCount:'5',nextFollowupDate:'2025-04-22',followupMethod:'Zoom',reminderStatus:'Pending',leadStatus:'Negotiation',closingProbability:'85',expectedClosingDate:'2025-04-30',proposalSentDate:'2025-03-28',priceOffered:'11500',finalDealValue:'',personalNote:'Referred by Diego. Very decisive.',decisionMaker:true,trustScore:'9',becameClient:false,revenueReceived:'',testimonialReceived:false},
+  {id:'LD-00005',fullName:'Chen Wei',companyName:'CloudEdu',jobTitle:'Product Manager',country:'Singapore',industry:'EdTech',website:'https://cloudedu.sg',email:'chen@cloudedu.sg',phone:'+65 8800 1122',linkedin:'https://linkedin.com/in/chenwei',facebook:'',instagram:'',leadSource:'Cold Email',addedDate:'2025-02-15',addedBy:'Maryam',interestedService:'App',mainProblem:'Needs mobile app for their LMS',budgetRange:'$20,000+',urgencyLevel:'Warm',potentialDealValue:'25000',firstContactDate:'2025-02-15',lastContactDate:'2025-04-05',lastContactMethod:'Email',lastConversationNote:'Contract signed. Project kickoff scheduled.',totalFollowupCount:'7',nextFollowupDate:'',followupMethod:'Email',reminderStatus:'Done',leadStatus:'Won',closingProbability:'100',expectedClosingDate:'2025-04-15',proposalSentDate:'2025-03-01',priceOffered:'24000',finalDealValue:'24000',personalNote:'Excellent communicator. Discussing phase 2.',decisionMaker:true,trustScore:'10',becameClient:true,revenueReceived:'24000',testimonialReceived:true},
+  {id:'LD-00006',fullName:'Anna Kowalski',companyName:'FashionHub',jobTitle:'Brand Manager',country:'Poland',industry:'Fashion',website:'https://fashionhub.pl',email:'anna@fashionhub.pl',phone:'+48 600 222 333',linkedin:'',facebook:'',instagram:'https://instagram.com/annakow',leadSource:'Instagram',addedDate:'2025-03-01',addedBy:'Maryam',interestedService:'Ads',mainProblem:'Wants Instagram Ads to drive sales',budgetRange:'$3,000–$5,000',urgencyLevel:'Cold',potentialDealValue:'4000',firstContactDate:'2025-03-05',lastContactDate:'2025-03-20',lastContactMethod:'DM',lastConversationNote:'Found another agency. Not interested anymore.',totalFollowupCount:'2',nextFollowupDate:'',followupMethod:'DM',reminderStatus:'Done',leadStatus:'Lost',closingProbability:'0',expectedClosingDate:'',proposalSentDate:'2025-03-15',priceOffered:'4500',finalDealValue:'',personalNote:'Price was too high vs competitor.',decisionMaker:false,trustScore:'3',becameClient:false,revenueReceived:'',testimonialReceived:false},
+];
+
+// ── STORAGE ───────────────────────────────────────────────────────────────────
+function loadLeads(){
+  try{
+    const d = localStorage.getItem('lc_leads');
+    if(d){const parsed=JSON.parse(d);if(parsed.length>0){leads=parsed;return;}}
+  }catch(e){}
+  leads = JSON.parse(JSON.stringify(SAMPLE_LEADS));
+  saveLeads();
+}
+function saveLeads(){
+  try{localStorage.setItem('lc_leads',JSON.stringify(leads));}catch(e){}
+}
+
+// ── PAGE NAV ──────────────────────────────────────────────────────────────────
+function showPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  el.classList.add('active');
+  if(name==='dashboard') renderDashboard();
+  if(name==='leads') renderTable();
+}
+
+// ── BADGES ───────────────────────────────────────────────────────────────────
+function statusBadge(s){
+  const map={Won:'bg',Lost:'br','Proposal Sent':'bb',Interested:'by','Meeting Booked':'by',Negotiation:'bo',New:'bgr',Contacted:'bgr',Replied:'bgr'};
+  return `<span class="badge ${map[s]||'bgr'}">${s}</span>`;
+}
+function urgencyBadge(u){
+  const map={Hot:'bo',Warm:'by',Cold:'bgr'};
+  return `<span class="badge ${map[u]||'bgr'}">${u}</span>`;
+}
+function trustColor(t){
+  const n=Number(t);
+  if(n>=8)return'trust-high';if(n>=5)return'trust-mid';return'trust-low';
+}
+function rowClass(l){
+  if(l.leadStatus==='Won')return'row-won';
+  if(l.leadStatus==='Lost')return'row-lost';
+  if(l.leadStatus==='Proposal Sent')return'row-proposal';
+  if(l.nextFollowupDate===TODAY&&l.leadStatus!=='Won'&&l.leadStatus!=='Lost')return'row-followup';
+  if(l.urgencyLevel==='Hot')return'row-hot';
+  return'';
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now=new Date();
+  document.getElementById('dash-date').textContent=`${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+  const hot=leads.filter(l=>l.urgencyLevel==='Hot').length;
+  const fu=leads.filter(l=>l.nextFollowupDate===TODAY&&l.leadStatus!=='Won'&&l.leadStatus!=='Lost').length;
+  const prop=leads.filter(l=>l.leadStatus==='Proposal Sent').length;
+  const won=leads.filter(l=>l.leadStatus==='Won').length;
+  const lost=leads.filter(l=>l.leadStatus==='Lost').length;
+  const pipe=leads.filter(l=>l.leadStatus!=='Won'&&l.leadStatus!=='Lost').reduce((s,l)=>s+(Number(l.potentialDealValue)||0),0);
+  const rev=leads.reduce((s,l)=>s+(Number(l.revenueReceived)||0),0);
+
+  document.getElementById('s-total').textContent=leads.length;
+  document.getElementById('s-hot').textContent=hot;
+  document.getElementById('s-fu').textContent=fu;
+  document.getElementById('s-prop').textContent=prop;
+  document.getElementById('s-won').textContent=won;
+  document.getElementById('s-lost').textContent=lost;
+  document.getElementById('s-pipe').textContent='$'+pipe.toLocaleString();
+  document.getElementById('s-rev').textContent='$'+rev.toLocaleString();
+
+  // Pipeline bar
+  const statuses=['New','Contacted','Replied','Interested','Meeting Booked','Proposal Sent','Negotiation','Won','Lost'];
+  const colors={Won:'var(--green)',Lost:'var(--red)'};
+  document.getElementById('pipeline-bar').innerHTML=statuses.map(s=>{
+    const count=leads.filter(l=>l.leadStatus===s).length;
+    const col=colors[s]||(count>0?'var(--text)':'var(--dim)');
+    return`<div class="pipe-col"><div class="pipe-label">${s}</div><div class="pipe-count" style="color:${col}">${count}</div></div>`;
+  }).join('');
+
+  // Follow-up today
+  const fuLeads=leads.filter(l=>l.nextFollowupDate===TODAY&&l.leadStatus!=='Won'&&l.leadStatus!=='Lost');
+  const fuSec=document.getElementById('fu-section');
+  if(fuLeads.length>0){
+    fuSec.style.display='block';
+    document.getElementById('fu-list').innerHTML=fuLeads.map(l=>`
+      <div class="followup-card">
+        <span class="mono" style="color:var(--dim);font-size:11px">${l.id}</span>
+        <span class="followup-name">${l.fullName||'—'}</span>
+        <span class="followup-company">${l.companyName||''}</span>
+        ${urgencyBadge(l.urgencyLevel)}
+        <span style="margin-left:auto">${statusBadge(l.leadStatus)}</span>
+        <span class="badge bgr">${l.followupMethod}</span>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('${l.id}')">Edit</button>
+      </div>
+    `).join('');
+  }else{fuSec.style.display='none';}
+
+  // Nav badges
+  updateNavBadges();
+
+  // Clients
+  renderClients();
+}
+
+function renderClients(){
+  const clients=leads.filter(l=>l.leadStatus==='Won'||l.becameClient===true||l.becameClient==='true');
+  const grid=document.getElementById('clients-grid');
+  const empty=document.getElementById('clients-empty');
+  const count=document.getElementById('clients-count');
+  count.textContent=`${clients.length} client${clients.length!==1?'s':''}`;
+  if(clients.length===0){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  grid.className='clients-grid';
+  grid.innerHTML=clients.map(l=>{
+    const initials=(l.fullName||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const revenue=l.revenueReceived?`$${Number(l.revenueReceived).toLocaleString()}`:(l.finalDealValue?`$${Number(l.finalDealValue).toLocaleString()}`:'—');
+    const testimonial=l.testimonialReceived===true||l.testimonialReceived==='true';
+    const dm=l.decisionMaker===true||l.decisionMaker==='true';
+    const trust=l.trustScore?`<span class="mono ${trustColor(l.trustScore)}" style="font-size:12px">${l.trustScore}/10 trust</span>`:'';
+    const note=l.personalNote?`<div class="cc-note">💬 ${l.personalNote}</div>`:'';
+    const contactLinks=[];
+    if(l.email)contactLinks.push(`<a href="mailto:${l.email}" class="badge bgr" style="text-decoration:none;font-size:10px">✉ Email</a>`);
+    if(l.phone)contactLinks.push(`<a href="tel:${l.phone}" class="badge bgr" style="text-decoration:none;font-size:10px">📞 Call</a>`);
+    if(l.linkedin)contactLinks.push(`<a href="${l.linkedin}" target="_blank" class="badge bb" style="text-decoration:none;font-size:10px">in</a>`);
+    return`<div class="client-card">
+      <div class="cc-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="cc-avatar">${initials}</div>
+          <div style="min-width:0;">
+            <div class="cc-name">${l.fullName||'—'}</div>
+            <div class="cc-title">${[l.jobTitle,l.companyName].filter(Boolean).join(' · ')||'—'}</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('${l.id}')" style="flex-shrink:0">Edit</button>
+      </div>
+      <div class="cc-body">
+        <div class="cc-field"><span class="cc-flabel">Country</span><span class="cc-fval">${l.country||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Industry</span><span class="cc-fval">${l.industry||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Service</span><span class="cc-fval">${l.interestedService||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Source</span><span class="cc-fval">${l.leadSource||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Email</span><span class="cc-fval" style="color:var(--dim)">${l.email||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Phone</span><span class="cc-fval" style="color:var(--dim)">${l.phone||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Added Date</span><span class="cc-fval mono" style="font-size:11px;color:var(--dim)">${l.addedDate||'—'}</span></div>
+        <div class="cc-field"><span class="cc-flabel">Closed Date</span><span class="cc-fval mono" style="font-size:11px;color:var(--dim)">${l.expectedClosingDate||'—'}</span></div>
+      </div>
+      <div class="cc-footer">
+        <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);margin-bottom:3px">Revenue</div><div class="cc-revenue">${revenue}</div></div>
+        <div class="cc-tags">
+          ${trust}
+          ${testimonial?'<span class="badge bg" style="font-size:10px">⭐ Testimonial</span>':''}
+          ${dm?'<span class="badge bb" style="font-size:10px">Decision Maker</span>':''}
+        </div>
+      </div>
+      ${note}
+      ${contactLinks.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${contactLinks.join('')}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function updateNavBadges(){
+  const fu=leads.filter(l=>l.nextFollowupDate===TODAY&&l.leadStatus!=='Won'&&l.leadStatus!=='Lost').length;
+  const hot=leads.filter(l=>l.urgencyLevel==='Hot'&&l.leadStatus!=='Won'&&l.leadStatus!=='Lost').length;
+  const won=leads.filter(l=>l.leadStatus==='Won').length;
+  const nb=document.getElementById('nav-fu');
+  nb.style.display=fu>0?'':'none';nb.textContent=`${fu} follow-up${fu!==1?'s':''} today`;
+  const nh=document.getElementById('nav-hot');
+  nh.style.display=hot>0?'':'none';nh.textContent=`${hot} hot`;
+  const nw=document.getElementById('nav-won');
+  nw.style.display=won>0?'':'none';nw.textContent=`${won} won`;
+  document.getElementById('nav-count').textContent=`${leads.length} lead${leads.length!==1?'s':''}`;
+}
+
+// ── TABLE ─────────────────────────────────────────────────────────────────────
+function renderTable(){
+  const search=(document.getElementById('search').value||'').toLowerCase();
+  const fs=document.getElementById('f-status').value;
+  const fu=document.getElementById('f-urgency').value;
+  const fsr=document.getElementById('f-source').value;
+
+  const filtered=leads.filter(l=>{
+    if(search&&![l.fullName,l.companyName,l.email,l.id,l.industry,l.country].some(v=>(v||'').toLowerCase().includes(search)))return false;
+    if(fs&&l.leadStatus!==fs)return false;
+    if(fu&&l.urgencyLevel!==fu)return false;
+    if(fsr&&l.leadSource!==fsr)return false;
+    return true;
+  });
+
+  document.getElementById('leads-sub').textContent=`${filtered.length} of ${leads.length} leads shown`;
+  const tbody=document.getElementById('leads-tbody');
+  const empty=document.getElementById('empty-state');
+
+  if(filtered.length===0){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+
+  tbody.innerHTML=filtered.map(l=>{
+    const fuMark=l.nextFollowupDate===TODAY?` <span style="color:var(--yellow)">⚡</span>`:'';
+    const fuDate=`<span class="mono" style="font-size:11px;color:${l.nextFollowupDate===TODAY?'var(--yellow)':'var(--dim)'}">${l.nextFollowupDate||'—'}${fuMark}</span>`;
+    const trust=l.trustScore?`<span class="mono ${trustColor(l.trustScore)}">${l.trustScore}</span><span style="color:var(--dim);font-size:10px">/10</span>`:'—';
+    const emailSeenBadge=l.emailSeen==='Yes'
+      ?`<span class="badge bg">✓ Seen</span>`
+      :l.emailSeen==='No'
+        ?`<span class="badge br">✗ Not Seen</span>`
+        :`<span style="color:var(--dim)">—</span>`;
+    const emailCell=l.email
+      ?`<a href="mailto:${l.email}" onclick="event.stopPropagation()" style="color:var(--blue);font-size:12px;font-family:'IBM Plex Mono',monospace;text-decoration:none;" title="${l.email}">${l.email.length>22?l.email.slice(0,20)+'…':l.email}</a>`
+      :'<span style="color:var(--dim)">—</span>';
+    const etMap={'1':'bg','2':'bb','3':'by','4':'bo','5':'bb','6':'by','Did Not Email':'br'};
+    const emailTimeBadge=l.emailTime?`<span class="badge ${etMap[l.emailTime]||'bgr'}">${l.emailTime}</span>`:'<span style="color:var(--dim)">—</span>';
+    return`<tr class="${rowClass(l)}" onclick="openModal('${l.id}')">
+      <td><span class="mono" style="color:var(--dim);font-size:11px">${l.id}</span></td>
+      <td style="font-weight:600">${l.fullName||'—'}</td>
+      <td><span class="mono" style="font-size:12px;color:${l.lastContactDate?'var(--text)':'var(--dim)'}">${l.lastContactDate||'—'}</span></td>
+      <td style="color:var(--dim);font-size:12px">${l.country||'—'}</td>
+      <td>${l.interestedService||'—'}</td>
+      <td style="color:var(--dim);font-size:12px">${l.leadSource||'—'}</td>
+      <td>${statusBadge(l.leadStatus)}</td>
+      <td>${urgencyBadge(l.urgencyLevel)}</td>
+      <td>${fuDate}</td>
+      <td>${emailCell}</td>
+      <td>${emailTimeBadge}</td>
+      <td>${emailSeenBadge}</td>
+      <td onclick="event.stopPropagation()">
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('${l.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteLead('${l.id}')">Del</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+const FIELDS=['id','fullName','companyName','jobTitle','country','industry','website',
+  'email','phone','linkedin','facebook','instagram','emailTime','emailSeen',
+  'leadSource','keepingUrl','activePlatforms','noteSource',
+  'interestedService','urgencyLevel','budgetRange','potentialDealValue','mainProblem',
+  'firstContactDate','lastContactDate','lastContactMethod','totalFollowupCount','lastConversationNote',
+  'nextFollowupDate','followupMethod','followupTime','followupNote',
+  'leadStatus','closingProbability','expectedClosingDate','noteRelationship',
+  'proposalSentDate','priceOffered','finalDealValue','noteProposal',
+  'trustScore','personalNote',
+  'revenueReceived',
+  'noteBasic','noteContact','noteSource'];
+const CHECKBOXES=['decisionMaker','becameClient','testimonialReceived'];
+
+function openModal(id){
+  editingId=id||null;
+  switchTab(0,document.querySelectorAll('.stab')[0]);
+
+  if(id){
+    const l=leads.find(x=>x.id===id);
+    if(!l)return;
+    document.getElementById('modal-title').textContent='✏️  '+l.fullName;
+    FIELDS.forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value=l[f]||'';});
+    CHECKBOXES.forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.checked=!!l[f];});
+    loadPlatforms(l.activePlatforms||'');
+    syncAllLinkBtns();
+  }else{
+    document.getElementById('modal-title').textContent='➕  New Lead';
+    const newId='LD-'+String(Date.now()).slice(-5);
+    FIELDS.forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value='';});
+    CHECKBOXES.forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.checked=false;});
+    // Defaults
+    document.getElementById('f-id').value=newId;
+    document.getElementById('f-leadSource').value='LinkedIn';
+    document.getElementById('f-interestedService').value='Website';
+    document.getElementById('f-urgencyLevel').value='Warm';
+    document.getElementById('f-lastContactMethod').value='Email';
+    document.getElementById('f-followupMethod').value='Email';
+    document.getElementById('f-leadStatus').value='New';
+    document.getElementById('f-closingProbability').value='0';
+    document.getElementById('f-totalFollowupCount').value='0';
+    document.getElementById('f-trustScore').value='5';
+    loadPlatforms('');
+    syncAllLinkBtns();
+  }
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function overlayClick(e){if(e.target===e.currentTarget)closeModal();}
+
+function saveLead(){
+  const l={};
+  FIELDS.forEach(f=>{const el=document.getElementById('f-'+f);if(el)l[f]=el.value;});
+  CHECKBOXES.forEach(f=>{const el=document.getElementById('f-'+f);if(el)l[f]=el.checked;});
+  if(!l.fullName){alert('Please enter at least a Full Name.');return;}
+  if(editingId){
+    const idx=leads.findIndex(x=>x.id===editingId);
+    if(idx>-1)leads[idx]=l;
+  }else{
+    leads.unshift(l);
+  }
+  saveLeads();
+  closeModal();
+  renderDashboard();
+  renderTable();
+}
+
+function deleteLead(id){
+  if(!confirm('Delete this lead? This cannot be undone.'))return;
+  leads=leads.filter(l=>l.id!==id);
+  saveLeads();
+  renderDashboard();
+  renderTable();
+}
+
+// ── TAB NAV ───────────────────────────────────────────────────────────────────
+function switchTab(idx,el){
+  activeTab=idx;
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('fs-'+idx).classList.add('active');
+  document.getElementById('btn-back').style.display=idx>0?'':'none';
+  document.getElementById('btn-next').style.display=idx<9?'':'none';
+}
+function navTab(dir){
+  const tabs=document.querySelectorAll('.stab');
+  const next=Math.max(0,Math.min(9,activeTab+dir));
+  switchTab(next,tabs[next]);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadLeads();
+renderDashboard();
+renderTable();
+</script>
+</body>
+</html>
